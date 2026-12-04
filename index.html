@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стратегия IT Park: ИИ и рабочие места</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, confident internal strategy brief: finding first, numbers visible, then what to do.
+   IDEA: a three-stage move. AI takes over routine tasks; the strategy moves people one stage to the right.
+   PICTURE: three equal cards joined by arrows in the first screen; key figures live in the Uzbekistan section.
+   COLOUR and TYPE: IT Park palette: lime #82D100, grey #4C4C4C, black text on white and light grey only; Inter throughout for easy reading.
+   LAYOUT: full-width bands alternating white / light grey / pale green, rounded white cards, pill chips, sticky section links. */
+:root{color-scheme:light;
+ --bg:#ffffff;--band:#f2f2f2;--card:#ffffff;
+ --ink:#111111;--mut:#3f3f3f;--line:#dcdcdc;
+ --g:#82D100;--gs:#eef8d9;--neg:#4c4c4c;--track:#e6e6e6}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+h3{font-size:18px;line-height:1.25}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.alt{background:var(--band)}
+.greenband{background:var(--gs)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.lead{font-size:18px;max-width:62ch}
+.mark{white-space:nowrap;background:var(--g);color:#000;padding:0 .18em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* header + nav */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand i{width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;color:#000}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+nav.scroll{display:flex;gap:8px;justify-content:space-between;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+@media(max-width:1100px){nav.scroll{justify-content:flex-start}}
+nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--g);color:#000;outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+/* hero flow */
+.hero h1{max-width:20ch;margin:10px 0 16px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--band);font-size:13px;font-weight:700}
+
+.hero h1{max-width:22ch;margin:14px 0 16px}.hero .lead{margin:0}
+.flowtitle{font-weight:700;margin:36px 0 12px;max-width:none}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.fc b{font-weight:800;font-size:19px;line-height:1.25}
+.fc ul{margin:0;padding-left:18px;font-size:15px;color:var(--mut)}
+.fa{align-self:center;font-size:26px;font-weight:700;color:var(--g)}
+.tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;align-self:flex-start}
+.t1{background:var(--band);color:var(--mut)}.t2{background:var(--gs);color:#000}.t3{background:var(--g);color:#000}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.fa{transform:rotate(90deg);justify-self:center;line-height:1}}
+/* global */
+.gnum{display:inline-block;align-self:flex-start;background:var(--g);color:#000;border-radius:14px;padding:6px 14px}
+.subh{font-size:22px;margin:34px 0 0}
+.grid.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.grid.p3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid.p3{grid-template-columns:1fr}}
+/* problems: flip cards */
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.ph h2{margin:0}
+.pill{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #000;background:#fff;color:#000;cursor:pointer}
+.pill:hover,.pill:focus-visible{background:var(--g);outline:none}
+.flip{font:inherit;color:#000;text-align:left;background:none;border:0;padding:0;margin:0;cursor:pointer;display:grid;perspective:1200px;border-radius:20px;min-height:240px}
+.flip:focus-visible{outline:3px solid #000;outline-offset:3px}
+.face{grid-area:1/1;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s ease}
+.front{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.back{background:#fff;box-shadow:inset 0 0 0 2px var(--g);transform:rotateY(180deg)}
+.front .pnum{align-self:flex-start;background:var(--g);border-radius:14px;padding:6px 14px}.front .pc{color:var(--mut);margin-top:2px}
+.flip.on .front{transform:rotateY(-180deg)}.flip.on .back{transform:rotateY(0)}
+.pnum{font-weight:800;font-size:clamp(34px,4vw,44px);letter-spacing:-.02em;line-height:1}
+.pc{font-size:14px;font-weight:600;margin-top:-4px}
+.pt{font-weight:800;font-size:20px;line-height:1.25;margin-top:6px}.pt.sm2{font-size:17px}
+.pd{font-size:16px;line-height:1.55;color:#222}
+.hl{background:var(--gs);padding:0 4px;border-radius:5px;font-weight:800;color:#000;white-space:nowrap}
+.hint{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--gs)}
+.back .hint{background:var(--gs)}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}@media(max-width:600px){.flip{min-height:190px}}
+/* solutions */
+.solb{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);margin-top:18px}
+.solb .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.solb .lab{font-weight:800;font-size:13px;background:var(--g);color:#000;border-radius:999px;padding:5px 12px}
+.cv{font-size:13px;font-weight:600;background:var(--band);border-radius:999px;padding:5px 12px}
+.solb h3{font-size:clamp(20px,2.2vw,24px);margin:14px 0 6px}
+.credit{font-size:15px;color:var(--mut);margin:0 0 6px;font-style:italic}
+.prob{margin:10px 0 0;max-width:none}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:16px}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr;gap:16px}}
+.fh{font-weight:800;margin:0 0 8px}
+.ex{background:var(--gs);border-radius:14px;padding:12px 16px;font-size:15px;margin-top:12px}
+.facts{margin:0}.facts dt{font-weight:800;font-size:14px}.facts dd{margin:2px 0 12px;font-size:15px;color:var(--mut)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.part{background:var(--band);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.part.wide{grid-column:1/-1}
+.part .side{font-size:12px;font-weight:700;color:var(--mut)}
+.part h4{margin:0;font-size:18px;font-weight:800;line-height:1.25}
+.part p{margin:0;font-size:15px;max-width:none}
+.part dl{margin:6px 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:14px}
+.part dt{font-weight:800}.part dd{margin:0;color:var(--mut)}
+@media(max-width:700px){.parts{grid-template-columns:1fr}.part dl{grid-template-columns:1fr;gap:2px}.part dd{margin-bottom:6px}}
+.solb.rule{border:2px solid var(--g)}
+@media(min-width:601px){.risks td:nth-child(1){width:24%}.risks td:nth-child(2){width:14%}.risks td:nth-child(3){width:9%}}
+.lvl{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.lH{background:var(--g);color:#000}.lM{background:var(--gs);color:#000;box-shadow:inset 0 0 0 1.5px var(--g)}.lL{background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.sgrid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:800px){.sgrid4{grid-template-columns:1fr}}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.sc.rule{border:2px solid var(--g)}
+.sc .hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sc .lab{font-weight:800;font-size:13px;background:var(--g);color:#000;border-radius:999px;padding:4px 12px}
+.sc h3{font-size:20px;margin:6px 0 0}
+.sc .one{margin:0;color:var(--mut);font-size:15px}
+.sc ul{font-size:15px}.sc ul li{margin-bottom:4px}
+.mini{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.mini dt{font-weight:800}.mini dd{margin:0;color:var(--mut)}
+@media(min-width:601px){.sect td:nth-child(1){width:16%}.sect td:nth-child(4){width:13%}}
+.two-sol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:900px){.two-sol{grid-template-columns:1fr}}
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:6px}
+.big .lab{font-weight:800;font-size:13px;background:var(--g);color:#000;border-radius:999px;padding:4px 12px}
+.big h3{font-size:clamp(24px,2.6vw,30px);margin:8px 0 0}
+.big .sub{margin:0;font-size:17px;font-weight:600}
+.big .ans{margin:4px 0 8px;font-size:14px;color:var(--mut);max-width:none}
+.dir{border-top:1px solid var(--line);padding:12px 0 4px}
+.dir h4{margin:0 0 4px;font-size:17px;font-weight:800}
+.dir p{margin:0;font-size:15px;max-width:none}
+.dir .exm{margin-top:6px;font-size:14px;color:var(--mut);background:var(--gs);border-radius:10px;padding:6px 10px;display:inline-block}
+.big .mini{margin-top:12px}
+.riskwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+@media(max-width:900px){.riskwrap{grid-template-columns:1fr}}
+.matrix{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:8px}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;color:var(--mut);text-align:center}
+.xlab{grid-column:2;font-size:13px;font-weight:700;color:var(--mut);text-align:right}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mc{border-radius:16px;padding:14px;min-height:120px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.qn{width:100%;font-size:12px;font-weight:800;color:var(--mut)}
+.q01{background:var(--g)}.q01 .qn{color:#000}.q00,.q11{background:var(--gs)}.q10{background:var(--band)}
+.rp{font-size:13px;font-weight:700;background:#fff;border-radius:10px;padding:6px 10px;line-height:1.3}
+.rl{margin-top:22px;font-size:15px}
+.notnow h3{font-size:20px}
+.nn{border-top:1px solid var(--line);padding:12px 0 2px}.nn h4{margin:0 0 4px;font-size:16px;font-weight:800}.nn p{margin:0;font-size:15px}
+.lead2{font-size:18px;font-weight:600;margin:10px 0 4px;max-width:none}
+.grid.p2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.grid.p2{grid-template-columns:1fr}}
+.flip.sol{min-height:300px}
+.pf{font-size:16px;color:var(--mut)}
+.back .pd{display:grid;gap:4px;font-size:15px;line-height:1.45}.back .pd .li{position:relative;padding-left:16px}.back .pd .li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--g)}
+.bk{display:grid;gap:4px;font-size:14px;color:#333;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.bk .r{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px}.bk .k{font-weight:800;color:#000}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:800px){.rgrid{grid-template-columns:1fr}}
+.rg{border-radius:20px;padding:20px 22px}
+.rg h3{font-size:19px;margin-bottom:6px}
+.g1{background:var(--g)}.g2{background:var(--gs)}.g3{background:var(--band)}.g4{background:var(--card);border:1.5px dashed #9a9a9a}
+.ri{border-top:1px solid rgba(0,0,0,.12);padding:10px 0 4px}
+.ri h4{margin:0 0 3px;font-size:16px;font-weight:800}.ri p{margin:0;font-size:15px;max-width:none}
+.g1 .ri p{color:#111}
+@media(min-width:601px){.rtab td:nth-child(1){width:22%}.rtab td:nth-child(3){width:30%}}
+.rtab td:nth-child(3){color:#000;font-weight:600}
+.hdr-r{display:flex;gap:10px;align-items:center}.langsw{font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;border:2px solid #000;text-decoration:none}.langsw:hover,.langsw:focus-visible{background:var(--g);outline:none}
+@media(max-width:600px){.hdr-r .chip{display:none}}
+/* stats + cards */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+@media(max-width:600px){.ustats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.alt .stat,.alt .card{border-color:transparent}
+.num{font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,3.2vw,36px);line-height:1.05;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card .num{font-size:28px}
+.greenband .card{border-color:transparent}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:20px}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,2.4vw,28px)}.panel.alt{background:var(--band)}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+@media(max-width:600px){.top .chip{display:none}.ustats .num{font-size:24px}.stat{padding:16px}}
+.note{background:var(--gs);border-radius:16px;padding:14px 18px;margin-top:16px;font-size:15px}
+/* bars */
+.rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.row .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.trk{position:relative;height:22px;background:var(--track);border-radius:999px;overflow:hidden}
+.bar{position:absolute;top:0;bottom:0;left:0;background:var(--g);border-radius:999px}
+.bar.k{background:var(--neg)}
+.zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.grp{font-weight:800;font-size:13px;margin:10px 0 0;color:var(--mut)}
+.stackbar{display:flex;height:44px;border-radius:14px;overflow:hidden;margin-top:12px}
+.stackbar span{display:flex;align-items:center;padding-left:10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* solution cards */
+.sol .seg{font-size:13px;font-weight:800;background:var(--g);color:#000;border-radius:999px;padding:4px 12px;align-self:flex-start}
+.sol dl{margin:4px 0 0;display:grid;gap:6px;font-size:14px}
+.sol dt{font-weight:800}.sol dd{margin:0;color:var(--mut)}
+.sol.pa .seg{background:var(--gs);color:#000;border:1.5px solid var(--g)}
+
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.road .card h3{display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--g);flex:none}
+.dot.o{background:transparent;border:3px solid var(--g)}.dot.x{background:var(--line)}
+ul.clean{margin:0;padding-left:18px}ul.clean li{margin-bottom:6px}
+ol.src{font-size:14px;color:var(--mut);padding-left:22px;columns:2 360px;column-gap:40px}ol.src li{margin-bottom:6px;break-inside:avoid}
+footer{padding:28px max(5vw,16px);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}
+ .row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.6em;font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><i>↗</i><div>Исследования IT Park<small>Стратегическое предложение, ноябрь 2026</small></div></div>
+ <span class="hdr-r"><a class="langsw" href="../">English</a><span class="chip">Проект для обсуждения</span></span>
+</header>
+<nav class="scroll" aria-label="Разделы">
+ <a href="#summary">Кратко</a><a href="#global">Мир</a><a href="#uzbekistan">Узбекистан</a><a href="#problems">Проблемы</a><a href="#why">Почему не одна ставка</a><a href="#protect">Сохранить рабочие места</a><a href="#build">Создать новые рабочие места</a><a href="#risks">Риски</a><a href="#sources">Источники</a>
+</nav>
+
+<main>
+<section class="band hero" id="summary">
+ <div>
+  <span class="chip">IT Park Uzbekistan: ИИ и IT-кадры, 2026–2028</span>
+  <h1>Подготовка IT-кадров Узбекистана к <span class="mark">эпохе ИИ</span></h1>
+  <p class="lead">ИИ позволяет клиентам делать больше меньшим числом людей, и в Узбекистане это уже видно: экспорт растёт, а вакансий для начинающих становится резко меньше. Риск есть в каждом сегменте, поэтому ответ охватывает каждый сегмент: по одному практическому шагу для каждого, с опорой на людей и программное обеспечение.</p>
+  <p class="flowtitle">Стратегия: помочь людям сделать шаг вправо</p>
+  <div class="flow">
+   <div class="fc"><span class="tag t1">Автоматизируется</span><b>Выполнение задач</b><ul><li>Поддержка первой линии в чате и по телефону</li><li>Ручное тестирование, простой ввод данных</li><li>Рутинная веб-разработка для джуниоров</li><li>Рутинная 2D/3D-графика</li></ul></div>
+   <span class="fa" aria-hidden="true">→</span>
+   <div class="fc"><span class="tag t2">Растёт</span><b>Контроль и обучение ИИ</b><ul><li>Поддержка с помощью ИИ и разбор сложных случаев</li><li>Тестирование и проверка ответов ИИ</li><li>Работа с данными, включая данные для обучения роботов</li><li>Удалённый контроль парков роботов</li></ul></div>
+   <span class="fa" aria-hidden="true">→</span>
+   <div class="fc"><span class="tag t3">Растёт быстрее всего</span><b>Создание и внедрение ИИ</b><ul><li>Инженеры по внедрению ИИ</li><li>Кибербезопасность и безопасность ИИ</li><li>Технический арт и симуляции</li><li>ИИ-продукты с оплатой за результат (SaaS)</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="global">
+ <div>
+  <h2><span class="mark">Во всём мире</span>, ИИ сокращает рутинную работу и найм начинающих</h2>
+  <p class="mut">Факты из мировых исследований, важные для наших решений.</p>
+  <div class="grid p3">
+   <div class="card gcard"><div class="num gnum">205 832</div><p class="sm">Увольнений в технологических и других компаниях США до начала августа 2026 года; в 54% случаев причиной назвали ИИ или автоматизацию.<sup>1</sup></p></div>
+   <div class="card gcard"><div class="num gnum">−35%</div><p class="sm">Вакансий для начинающих в США, 2023–2026. У молодых работников в профессиях, затронутых ИИ, занятость на 19% ниже ожидаемой, в основном потому, что их меньше нанимают, а не потому, что больше увольняют.<sup>2</sup></p></div>
+   <div class="card gcard"><div class="num gnum">42×</div><p class="sm">Рост числа инженеров по внедрению ИИ (тех, кто встраивает ИИ в работающие процессы клиентов), 2023–2025.<sup>3</sup></p></div>
+   <div class="card gcard"><div class="num gnum">62%</div><p class="sm">Надбавка к зарплате за навыки ИИ, по более чем 1 млрд вакансий в 27 странах.<sup>4</sup></p></div>
+   <div class="card gcard"><div class="num gnum">51% / 29%</div><p class="sm">Среди 37 публичных IT- и BPO-компаний 16 лидеров по внедрению ИИ получают 51% выручки при 29% сотрудников.<sup>5</sup></p></div>
+   <div class="card gcard"><div class="num gnum">27→41%</div><p class="sm">Доля софтверных компаний с гибридной ценой (подписка + оплата за использование); чистая оплата за пользователя упала с 21% до 15%. Клиенты платят за результат, а не за места.<sup>6</sup></p></div>
+  </div>
+  <h3 class="subh">Что исследования значат для нас</h3>
+  <div class="grid p3">
+   <div class="card"><h3>ИИ больше всего помогает начинающим</h3><p class="sm">С ИИ операторы поддержки решали на <b>15%</b> больше обращений в час, а самые новые сотрудники — на <b>30%</b> больше.<sup>7</sup> Джуниоры могут быстрее стать продуктивными, если их кто-то наймёт.</p></div>
+   <div class="card"><h3>Простая аутсорсинговая работа автоматизируется, сложная остаётся</h3><p class="sm">ИИ в Klarna выполнял работу около <b>700</b> подрядчиков поддержки, но компания вернулась к связке «люди + ИИ», когда пострадали сложные случаи.<sup>8</sup></p></div>
+   <div class="card"><h3>Роботам нужны данные от людей, но деньги остаются в софте</h3><p class="sm">Сбор сырых данных растёт медленно (час данных на час работы); устойчивая маржа — в софте, симуляциях и тестировании.<sup>9</sup></p></div>
+  </div>
+  <div class="note"><b>Чего исследования пока не знают:</b> как компании будут растить будущих сеньоров, если исчезнут позиции для джуниоров, и можно ли переобучить сотрудников колл-центров или QA в операторов роботов. Ни одно исследование этого пока не показало, поэтому любое переобучение должно начинаться с измеряемого пилота, а не с большой программы.</div>
+ </div>
+</section>
+
+<section class="band" id="uzbekistan">
+ <div>
+  <h2>Узбекистан уже показывает этот сдвиг</h2>
+  <p class="mut">Данные IT Park по экспорту (9 месяцев 2026 против 9 месяцев 2025), вакансии hh.uz и региональные данные Агентства статистики.</p>
+  <div class="stats ustats">
+   <div class="stat"><div class="num">$632,9 млн</div><div class="sm mut">Экспорт IT Park, январь–сентябрь 2026, <b>+31,8%</b> к 2025</div></div>
+   <div class="stat"><div class="num">−64%</div><div class="sm mut">IT-вакансий для людей без опыта (hh.uz, октябрь 2026 против октября 2025)</div></div>
+   <div class="stat"><div class="num">59,9%</div><div class="sm mut">экспортных работников заняты в BPO/KPO — сегменте с <b>самым низким</b> экспортом на работника ($14 622)</div></div>
+   <div class="stat"><div class="num">22,8%</div><div class="sm mut">экспорта теперь приходится на регионы (5,4% в 2023)</div></div>
+  </div>
+  <div class="two">
+   <div class="panel alt">
+    <h3>Большинство наших работников — в сегменте с самой низкой отдачей</h3>
+    <p class="sm mut" style="margin-top:6px">Доля экспортных работников IT Park, январь–сентябрь 2026</p>
+    <div class="stackbar" id="share"></div>
+    <div class="legend" id="shareLegend"></div>
+    <p class="sm mut" style="margin-top:18px">Экспорт на работника, январь–сентябрь 2026</p>
+    <div class="rows" id="epw"></div>
+   </div>
+   <div class="panel alt">
+    <h3>Вакансий для джуниоров стало резко меньше, для сеньоров — больше</h3>
+    <p class="sm mut" style="margin-top:6px">Изменение IT-вакансий на hh.uz, октябрь 2026 против октября 2025</p>
+    <div class="rows" id="hh"></div>
+    <p class="sm" style="margin-top:14px">Найм в IT смещается, а не только сокращается: чисто IT-компании разместили на 34% меньше вакансий, а телеком (+52%) и банки (+9%) наняли больше IT-специалистов.</p>
+   </div>
+  </div>
+  <table class="stack">
+   <thead><tr><th>Сегмент</th><th class="n">Экспорт</th><th class="n">Работники</th><th class="n">Экспорт на работника</th><th>Что произошло</th></tr></thead>
+   <tbody>
+    <tr><td><b>BPO/KPO</b></td><td class="n">$279,7 млн (+81,3%)</td><td class="n">19 131 (+44,9%)</td><td class="n">$11 690 → $14 622</td><td>Теперь сегмент №1 по экспорту (44,2%); рост за счёт найма людей</td></tr>
+    <tr><td><b>IT-услуги</b></td><td class="n">$230,8 млн (+2,9%)</td><td class="n">8 041 (−6,4%)</td><td class="n">$26 110 → $28 697</td><td>Почти нет роста; на 548 работников меньше; доля в экспорте 46,7% → 36,5%</td></tr>
+    <tr><td><b>Креативная индустрия / геймдев</b></td><td class="n">$64,2 млн (+7,9%)</td><td class="n">1 216 (+25,6%)</td><td class="n">$61 412 → $52 763</td><td>Самая высокая отдача, но найм опережал рост экспорта</td></tr>
+    <tr><td><b>SaaS</b></td><td class="n">$58,3 млн (+38,0%)</td><td class="n">3 558 (−5,0%)</td><td class="n">$11 273 → $16 375</td><td>Самый быстрый рост производительности (+45,3%) при меньшем числе людей</td></tr>
+    <tr><td><b>Итого</b></td><td class="n">$632,9 млн (+31,8%)</td><td class="n">31 946 (+20,6%)</td><td class="n">$18 121 → $19 812</td><td>1 346 компаний-экспортёров; средний размер компании 27,2 → 23,7</td></tr>
+   </tbody>
+  </table>
+  <div class="two">
+   <div class="panel alt">
+    <h3>Регионы растут быстро, хотя и с низкой базы</h3>
+    <p class="sm mut" style="margin-top:6px">Доля регионов в экспорте IT Park (все, кроме города Ташкента)</p>
+    <div class="rows" id="reg"></div>
+    <p class="sm" style="margin-top:14px">Крупнейшие региональные экспортёры, январь–сентябрь 2026: Ташкентская область $31,1 млн, Самарканд $29,0 млн, Андижан $28,8 млн, Каракалпакстан $14,6 млн. В Кашкадарье больше всего студентов IT и журналистики среди регионов в списке вузов IT Park (8 121), но экспорт составил лишь $0,7 млн.</p>
+   </div>
+   <div class="panel alt">
+    <h3>Наш кадровый резерв</h3>
+    <ul class="clean" style="margin-top:10px">
+     <li><b>35%</b> соискателей в IT не имеют опыта, но лишь <b>6%</b> вакансий их принимают; 41% соискателей — в возрасте 18–24 лет.</li>
+     <li>Разработчикам предлагают больше, чем они просят (12,3 млн против 9,7 млн сумов); техподдержке — меньше (5,7 млн против 8,0 млн).</li>
+     <li><b>81%</b> не готовы переезжать, поэтому работа должна прийти к ним.</li>
+     <li>41% владеют английским на уровне B2 и выше; 62% — русским на уровне B2 и выше.</li>
+     <li>hh.uz не отражает сеньоров в экспорте: их нанимают через LinkedIn и глобальные платформы.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="sm mut" style="margin-top:14px">Данные по сегментам: внутренние данные IT Park. Региональные данные: Агентство статистики, которое даёт $623,2 млн за январь–сентябрь 2026, чуть меньше $632,9 млн по данным IT Park.</p>
+ </div>
+</section>
+
+<section class="band alt" id="problems">
+ <div>
+  <div class="ph"><h2>Шесть проблем, на которые указывают данные</h2><button class="pill flipall" type="button" aria-pressed="false">Показать все детали</button></div>
+  <div class="grid p3">
+   <button class="flip" type="button" aria-pressed="false"><span class="face front"><span class="pnum">−64%</span><span class="pc">IT-вакансий для людей без опыта</span><span class="pt">Джуниорам не попасть в профессию</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Джуниорам не попасть в профессию</span><span class="pd"><b class='hl'>35%</b> соискателей не имеют опыта, но лишь <b class='hl'>6%</b> вакансий их принимают. Вакансий без опыта стало меньше на <b class='hl'>64%</b>; вакансий разработчиков и QA — на <b class='hl'>40%</b> и <b class='hl'>41%</b>.</span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip" type="button" aria-pressed="false"><span class="face front"><span class="pnum">59,9%</span><span class="pc">экспортных работников заняты в BPO/KPO</span><span class="pt">Большинство работников делают самую автоматизируемую работу</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Большинство работников делают самую автоматизируемую работу</span><span class="pd">В BPO/KPO занято <b class='hl'>59,9%</b> экспортных работников при самом низком экспорте на человека (<b class='hl'>$14 622</b>). Поддержку первой линии ИИ забирает в первую очередь.</span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip" type="button" aria-pressed="false"><span class="face front"><span class="pnum">+2,9%</span><span class="pc">рост экспорта IT-услуг</span><span class="pt">IT-услуги буксуют</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">IT-услуги буксуют</span><span class="pd">Экспорт вырос лишь на <b class='hl'>+2,9%</b>, а работников стало меньше на <b class='hl'>548</b> человек. Доля в экспорте упала с <b class='hl'>46,7%</b> до <b class='hl'>36,5%</b>. Клиенты хотят меньшие команды и платят за результат.</span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip" type="button" aria-pressed="false"><span class="face front"><span class="pnum">−14,1%</span><span class="pc">экспорт геймдева на работника</span><span class="pt">Отдача на работника в геймдеве падает</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Отдача на работника в геймдеве падает</span><span class="pd">Экспорт на работника упал с <b class='hl'>$61 412</b> до <b class='hl'>$52 763</b> (найм опережал рост экспорта). В мире сильнее всего страдают джуниор-художники и QA.</span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip" type="button" aria-pressed="false"><span class="face front"><span class="pnum">+57%</span><span class="pc">вакансий с опытом от 6 лет</span><span class="pt">Не хватает сеньоров и специалистов по безопасности</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Не хватает сеньоров и специалистов по безопасности</span><span class="pd">Вакансий с опытом от 6 лет стало больше на <b class='hl'>57%</b>; по информационной безопасности — <b class='hl'>+31%</b>. Разработчикам предлагают на <b class='hl'>27%</b> больше, чем они просят.</span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip" type="button" aria-pressed="false"><span class="face front"><span class="pnum">77%</span><span class="pc">экспорта приходится на город Ташкент</span><span class="pt">Рост — в Ташкенте, таланты — везде</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Рост — в Ташкенте, таланты — везде</span><span class="pd">Город Ташкент по-прежнему даёт <b class='hl'>77%</b> экспорта, а <b class='hl'>81%</b> соискателей не готовы переезжать.</span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+  </div>
+  <div class="note"><b>Что работает:</b> экспорт BPO/KPO +81,3%, выработка на работника в SaaS +45,3%, региональный экспорт вырос с $18,0 млн (2023) до $142,0 млн (январь–сентябрь 2026). Решения опираются на это.</div>
+ </div>
+</section>
+
+<section class="band alt" id="why" style="border-top:1px solid var(--line)">
+ <div>
+  <h2>Почему не одна большая ставка</h2>
+  <div class="grid g4">
+   <div class="card"><h3>Риск есть в каждом сегменте</h3><p class="sm mut">Риск есть во всех четырёх экспортных сегментах, включая 19 131 работника BPO. В финальной версии отчёта по Physical AI теперь тоже названы улучшения для всех четырёх; здесь у каждого есть конкретный первый шаг.</p></div>
+   <div class="card"><h3>Новые рынки пока малы</h3><p class="sm mut">Около 1 100 открытых вакансий по обучению роботов во всём мире (325 уникальных должностей у 84 работодателей, 22 октября 2026, включая дроны и беспилотные авто) против 31 946 экспортных работников IT Park.</p></div>
+   <div class="card"><h3>Защитить то, что уже приносит доход</h3><p class="sm mut">BPO/KPO и IT-услуги дают 80,7% экспорта. Их модернизация сохраняет больше всего рабочих мест.</p></div>
+   <div class="card"><h3>Робототехника остаётся там, где она уместна</h3><p class="sm mut">Фаза 1 предложения по Physical AI (данные для роботов, телеоперирование, удалённое управление парками) — один из путей в разделе «Создать рабочие места завтрашнего дня». Хабы, ремонтные депо, дроны и eVTOL ждут, пока появится спрос и позволят правила (см. «Риски»).</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="protect">
+ <div>
+  <div class="ph"><h2>Сохранить сегодняшние рабочие места</h2><button class="pill flipall" type="button" aria-pressed="false">Показать все детали</button></div>
+  <p class="lead2">Модернизировать то, что продаёт Узбекистан: каждый экспортный сектор поднимается на ступень выше.</p>
+  <p class="mut sm">Отвечает на проблемы: большинство работников в автоматизируемой работе; IT-услуги буксуют; отдача в геймдеве падает. Нажмите на карточку, чтобы увидеть детали.</p>
+  <div class="grid p2">
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">59,9%</span><span class="pc">экспортных работников заняты в BPO/KPO</span><span class="pt">BPO/KPO: от первой линии к работе под контролем ИИ</span><span class="pf">Самая большая и уязвимая группа работников переходит к задачам, которые ИИ не может выполнить сам.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">BPO/KPO: от первой линии к работе под контролем ИИ</span><span class="pd"><span class="li">Переобучить операторов работать с ИИ-инструментами для текущих клиентов и решать случаи, с которыми ИИ не справляется</span><span class="li">Добавить услуги по данным для ИИ: данные на узбекском и русском, проверка ответов ИИ, данные для обучения роботов</span><span class="li">Обучать внутри компаний, на реальных проектах клиентов</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Филиппины:</b> в 2026 году ИИ обучают 10 000 работников BPO.<sup>15</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Пилот с 3–5 BPO-компаниями.</span></span><span class="r"><span class="k">Показатель</span><span>Экспорт на работника BPO выше $14 622.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">+2,9%</span><span class="pc">рост экспорта IT-услуг</span><span class="pt">IT-услуги: продавать результат, а не часы</span><span class="pf">Небольшие команды, которые выполняют проекты с ИИ и получают оплату за результат.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">IT-услуги: продавать результат, а не часы</span><span class="pd"><span class="li">Готовить инженеров по внедрению ИИ внутри компаний-резидентов</span><span class="li">Помочь компаниям перейти от оплаты за человека к фиксированной цене и оплате за результат</span><span class="li">Продвигать «готовые к ИИ» услуги среди зарубежных клиентов</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Индия:</b> около 80% контрактов TCS в сегменте бизнес-услуг теперь привязаны к результату.<sup>16</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Первая группа инженеров из 5–10 компаний-экспортёров.</span></span><span class="r"><span class="k">Показатель</span><span>Рост экспорта выше +2,9%; экспорт на работника выше $28 697.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">+45,3%</span><span class="pc">экспорт на работника в SaaS</span><span class="pt">SaaS: цена за использование и результат</span><span class="pf">Сегмент с самым быстрым ростом эффективности продолжает расти с меньшим числом людей.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">SaaS: цена за использование и результат</span><span class="pd"><span class="li">Перейти от оплаты за пользователя к оплате за использование и результат</span><span class="li">Добавить функции ИИ-агентов с оплатой за результат</span><span class="li">Наращивать экспорт без роста штата</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>В мире:</b> доля софтверных компаний с гибридной ценой выросла с 27% до 41% за год.<sup>6</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Обзор ценовой модели с SaaS-компаниями.</span></span><span class="r"><span class="k">Показатель</span><span>Экспорт на работника выше $16 375.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">−14,1%</span><span class="pc">экспорт геймдева на работника</span><span class="pt">Геймдев: технический арт и симуляции</span><span class="pf">Художники переходят от рутинной графики к работе, которую ИИ не заменит.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Геймдев: технический арт и симуляции</span><span class="pd"><span class="li">Переобучить джуниор-художников 2D/3D в технических художников и специалистов по доработке 3D</span><span class="li">Создавать симуляции, в которых роботов тестируют до реального применения</span><span class="li">Продолжать выигрывать сложные заказы на совместную разработку игр</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Пример:</b> Lightwheel уже поставляет симуляции для DeepMind и Figure.<sup>9</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Пилот одной студии с заказчиком из робототехники.</span></span><span class="r"><span class="k">Показатель</span><span>Экспорт на работника снова выше $61 412.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="build">
+ <div>
+  <div class="ph"><h2>Создать рабочие места завтрашнего дня</h2><button class="pill flipall" type="button" aria-pressed="false">Показать все детали</button></div>
+  <p class="lead2">Развивать людей Узбекистана: новые точки входа, новые роли и более быстрый путь к уровню сеньора.</p>
+  <p class="mut sm">Отвечает на проблемы: джуниорам не попасть в профессию; не хватает сеньоров и специалистов по безопасности; рост только в Ташкенте. Нажмите на карточку, чтобы увидеть детали.</p>
+  <div class="grid p2">
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">−64%</span><span class="pc">IT-вакансий для людей без опыта</span><span class="pt">Первая работа для джуниоров</span><span class="pf">Каждый пилот открывает дверь и для людей без опыта.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Первая работа для джуниоров</span><span class="pd"><span class="li">Каждый пилот резервирует часть новых мест для джуниоров</span><span class="li">У каждого принятого джуниора есть закреплённый наставник</span><span class="li">Стажировки в тестировании ИИ, работе с данными и поддержке с помощью ИИ</span><span class="li">Кандидаты из базы кандидатов IT Park, все регионы</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Казахстан:</b> наставничество для молодых работников через проект «Контракт поколений».<sup>18</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Прописать долю джуниоров в каждом пилоте.</span></span><span class="r"><span class="k">Показатель</span><span>Доля вакансий для джуниоров выше 6%.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">−41%</span><span class="pc">вакансий для QA-тестировщиков</span><span class="pt">Сначала переобучить самые уязвимые роли</span><span class="pf">Поддержка, QA и джуниор-разработчики переходят в новые роли в ИИ и робототехнике.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Сначала переобучить самые уязвимые роли</span><span class="pd"><span class="li">Сотрудники поддержки становятся супервайзерами ИИ и удалёнными операторами роботов</span><span class="li">QA-тестировщики становятся тестировщиками ИИ и тренерами роботов</span><span class="li">Джуниор-разработчики переходят в интеграцию ИИ и софт для роботов</span><span class="li">Включает Фазу 1 предложения по Physical AI: данные для роботов, телеоперирование, удалённое управление парками</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Филиппины:</b> работники контролируют роботов в более чем 300 японских магазинах у дома.<sup>13</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Юридическая проверка видео работников, затем пилот с 1–2 зарубежными заказчиками из робототехники.</span></span><span class="r"><span class="k">Показатель</span><span>Число работников, перешедших в новые роли; оплаченные часы работы.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">+57%</span><span class="pc">вакансий с опытом от 6 лет</span><span class="pt">Путь от джуниора до сеньора в ИИ</span><span class="pf">Более быстрый и структурированный путь от джуниора до сеньора.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Путь от джуниора до сеньора в ИИ</span><span class="pd"><span class="li">Программа от джуниора до сеньора по внедрению ИИ и безопасности</span><span class="li">Наставничество от сеньоров, включая узбекских специалистов, работающих за рубежом</span><span class="li">Специализация по безопасности: вакансий по ИБ стало больше на 31%</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Индия:</b> программа Nasscom AI Code Sarathi обучает 150 000 разработчиков.<sup>17</sup></span></span><span class="r"><span class="k">Первый шаг</span><span>Первая группа из компаний-резидентов.</span></span><span class="r"><span class="k">Показатель</span><span>Закрытые вакансии сеньоров и специалистов по безопасности.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+   <button class="flip sol" type="button" aria-pressed="false"><span class="face front"><span class="pnum">77%</span><span class="pc">экспорта приходится на город Ташкент</span><span class="pt">Привести работу в регионы</span><span class="pf">Новые команды там, где люди уже живут.</span><span class="hint">Нажмите для деталей <span aria-hidden="true">↻</span></span></span><span class="face back"><span class="pt sm2">Привести работу в регионы</span><span class="pd"><span class="li">Открыть команды BPO, по данным для ИИ и удалённым операциям в регионах с кадрами: Самарканд, Андижан, Каракалпакстан, Кашкадарья</span><span class="li">Нанимать на месте: 81% соискателей не готовы переезжать</span><span class="li">Связать региональные команды с пилотами выше</span></span><span class="bk"><span class="r"><span class="k">Где работает</span><span><b>Узбекистан:</b> доля регионов в экспорте выросла с 5,4% до 22,8% с 2023 года.</span></span><span class="r"><span class="k">Первый шаг</span><span>Первые команды в двух регионах.</span></span><span class="r"><span class="k">Показатель</span><span>Доля регионов в экспорте выше 22,8%.</span></span></span><span class="hint">Нажмите, чтобы вернуться <span aria-hidden="true">↺</span></span></span></button>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="risks">
+ <div>
+  <h2>Риски</h2>
+  <h3 class="subh" style="margin-top:6px">Почему не стоит ставить всё на робототехнику</h3>
+  <p class="mut">В предложении по Physical AI почти каждая уязвимая профессия переходит в робототехнику. Цифры показывают, почему это рискованная единственная ставка.</p>
+  <div class="stats"><div class="stat"><div class="num">~1 100</div><div class="sm mut">открытых вакансий по обучению роботов в мире (октябрь 2026)</div></div><div class="stat"><div class="num">31 946</div><div class="sm mut">экспортных работников IT Park</div></div><div class="stat"><div class="num">$6–25</div><div class="sm mut">в час за сбор видео для роботов</div></div><div class="stat"><div class="num">59,9%</div><div class="sm mut">экспортных работников заняты в BPO/KPO</div></div></div>
+  <table class="stack rtab">
+   <thead><tr><th>Риск</th><th>Что это значит</th><th>Наш подход</th></tr></thead>
+   <tbody>
+    <tr><td><b>Рынок маленький</b></td><td>Около 1 100 открытых вакансий во всём мире (325 уникальных должностей), включая дроны и беспилотные авто: это очень мало по сравнению с 31 946 экспортными работниками Узбекистана.</td><td>Робототехника — один из путей, а не весь план.</td></tr>
+    <tr><td><b>Низкая оплата, сильная конкуренция</b></td><td>Сбор видео оплачивается $6–25 в час. За эту же работу конкурируют Индия, Филиппины и Кения.</td><td>Переводить BPO к работе под контролем ИИ и к языковым данным, где узбекский и русский — наше преимущество.</td></tr>
+    <tr><td><b>Спрос может сократиться, а покупателей мало</b></td><td>Роботы всё больше учатся на симуляциях; час работы даёт час данных. Покупателей несколько десятков: потеря одного может оставить центр без работы.</td><td>Распределить людей по секторам и учить переносимым навыкам; пилот с 1–2 покупателями.</td></tr>
+    <tr><td><b>Закон о биометрических данных</b></td><td>Биометрические данные должны храниться на серверах в Узбекистане.<sup>10</sup> Видео работников может считаться биометрией. В предложении это не упомянуто.</td><td>Юридическое заключение до любого экспорта.</td></tr>
+    <tr><td><b>Переобучение не доказано</b></td><td>В приложении к самому предложению сказано, что исследований по переобучению сотрудников BPO или QA в телеоператоров пока нет.</td><td>Сначала небольшие группы; отслеживать трудоустройство и удержание.</td></tr>
+    <tr><td><b>Дорогая инфраструктура слишком рано</b></td><td>Хабы в Нурафшоне и Ахангаране, ремонтные депо, тестирование eVTOL и вертипорты требуют зданий, оборудования и таможенных правил. Импорт дронов запрещён с 2015 года; новые правила ещё разрабатываются.<sup>11,12</sup></td><td>Строить только после того, как пилоты покажут платёжеспособный спрос и будут приняты правила.</td></tr>
+   </tbody>
+  </table>
+  <h3 class="subh">Риски нашего собственного плана</h3>
+  <div class="grid p3"><div class="card"><h3>Клиенты автоматизируются быстрее, чем BPO-компании успевают перестроиться</h3><p class="sm">Начать с клиентов, которых вероятнее всего потерять; предложить версию с контролем ИИ раньше, чем клиент попросит.</p></div><div class="card"><h3>Оплата за результат переносит риск на компанию</h3><p class="sm">Начинать с небольших проектов по фиксированной цене с понятными показателями.<sup>20</sup></p></div><div class="card"><h3>Джуниоры не задерживаются</h3><p class="sm">Прописать долю джуниоров в каждом пилоте; отслеживать удержание через 12 месяцев.</p></div></div>
+  <p class="sm mut" style="margin-top:14px">Базовые значения: перед постановкой целей сверить данные по экспорту с официальной панелью IT Park.</p>
+ </div>
+</section>
+
+<section class="band alt" id="sources">
+ <div>
+  <h2>Источники</h2>
+  <p class="sm mut">Основано на рыночном исследовании, собранном исследовательской командой IT Park; эта версия упорядочивает его и предлагает более широкий ответ. Данные по Узбекистану: IT Park Uzbekistan, экспорт по сегментам, 9 мес. 2026 против 9 мес. 2025 (внутренние данные); HeadHunter Uzbekistan, рынок IT-кадров (октябрь 2026); Агентство статистики, «Объём экспорта услуг участников IT Park» (siat.stat.uz/data/3358, обновлено 13 ноября 2026); предложения IT Park на 2027 год: Physical AI &amp; Robotics, UPGRADE, Future Technologies Valley (внутренние); Future Foundation, «Labor Market Transformation», финальный отчёт и краткая версия (2026).</p>
+  <ol class="src">
+   <li>Outsource Accelerator (август 2026), увольнения, связанные с ИИ, в 2026 году.</li>
+   <li>Stanford Digital Economy Lab, Brynjolfsson, Chandar &amp; Chen (2026), Canaries in the Coal Mine?; LinkedIn Economic Graph (январь 2026).</li>
+   <li>LinkedIn Economic Graph (январь 2026), Labor Market Report.</li>
+   <li>PwC (2026), Global AI Jobs Barometer.</li>
+   <li>CrispIdea (ноябрь 2026), IT-услуги в эпоху ИИ, сравнение 37 компаний.</li>
+   <li>Kyle Poyar (2025), State of B2B Monetization, 240 компаний.</li>
+   <li>Brynjolfsson, Li &amp; Raymond (2025), Generative AI at Work, Quarterly Journal of Economics 140(2).</li>
+   <li>Klarna Group, отчёты за IV кв. 2025 и I кв. 2026.</li>
+   <li>Toloka (2025); PitchBook (октябрь 2026), инфраструктура данных для Physical AI; RobotTraining.jobs, Indeed, ZipRecruiter (октябрь–ноябрь 2026), число вакансий и оплата; срез RobotTraining.jobs на 22 октября 2026 (1 128 вакансий, 325 должностей, 84 работодателя) по данным Onrec.</li>
+   <li>Закон № 1125 о внесении изменений в Закон «О персональных данных» (26 марта 2026); перечень Кабинета Министров из 49 стран с надлежащей защитой (29 июля 2026). По данным Kun.uz и Daryo.</li>
+   <li>Daryo (19 февраля 2026) и Kun.uz (18 февраля 2026) о Государственной программе на 2026 год; Постановление Кабинета Министров № 658 (2022), Агентство гражданской авиации.</li>
+   <li>Пресс-служба Президента, по данным Interfax и Trend (5 ноября 2026).</li>
+   <li>SingularityHub (25 июня 2026); ABI Research, о телеоперировании роботов в японских магазинах с Филиппин.</li>
+   <li>IT Park Uzbekistan (outsource.gov.uz): предложение по разметке данных; региональная программа поддержки; продление льгот для IT-экспортёров до 2040 года; магистратура IT Park University (включая ИИ); Local2Global; Министерство цифровых технологий (13 апреля 2026), программа Language, Skills &amp; Digital Inclusion.</li>
+   <li>Outsource Accelerator (2026), Филиппины переобучат 10 000 работников BPO для работы с ИИ.</li>
+   <li>Reuters (август 2026), «AI reshapes India's IT services sector contracts as clients demand more for less».</li>
+   <li>Analytics India Magazine (16 октября 2026), Nasscom запускает AI Code Sarathi.</li>
+   <li>Министерство труда Казахстана (gov.kz, 2026): «Первое рабочее место», «Контракт поколений» и «Молодёжная практика».</li>
+   <li>DataVolt / Zawya, финансирование дата-центра мощностью 12 МВт в Ташкенте и программа Shirin College; Euronews (28 сентября 2026), инвестиции в дата-центры Узбекистана.</li>
+   <li>EM360Tech (2026), об оплате за результат в индийских IT-услугах, со ссылкой на Reuters.</li>
+  </ol>
+ </div>
+</section>
+</main>
+<footer class="mut">Исследования IT Park. Стратегическое предложение, проект для обсуждения, ноябрь 2026</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const setFlip=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
+document.querySelectorAll('.flipall').forEach(btn=>{const sec=btn.closest('section');const fl=[...sec.querySelectorAll('.flip')];
+ const sync=()=>{const all=fl.every(b=>b.classList.contains('on'));btn.textContent=all?"Скрыть детали":"Показать все детали";btn.setAttribute('aria-pressed',all)};
+ fl.forEach(b=>b.addEventListener('click',()=>{setFlip(b,!b.classList.contains('on'));sync()}));
+ btn.addEventListener('click',()=>{const all=fl.every(b=>b.classList.contains('on'));fl.forEach(b=>setFlip(b,!all));sync()});});
+const share=[["BPO/KPO",59.9,"var(--g)","#000"],["IT-услуги",25.2,"#4c4c4c","#fff"],["SaaS",11.1,"#9a9a9a","#000"],["Геймдев",3.8,"#cfcfcf","#000"]];
+$("share").innerHTML=share.map(([n,v,b,c])=>`<span style="width:${v}%;background:${b};color:${c}" title="${n} ${String(v).replace(".",",")}%">${v>12?String(v).replace(".",",")+"%":""}</span>`).join("");
+$("shareLegend").innerHTML=share.map(([n,v,b])=>`<span><i style="background:${b};outline:1px solid var(--line)"></i>${n} ${String(v).replace(".",",")}%</span>`).join("");
+const epw=[["BPO/KPO",14622],["SaaS",16375],["Среднее по IT Park",19812],["IT-услуги",28697],["Креативная индустрия / геймдев",52763]];
+$("epw").innerHTML=epw.map(([n,v])=>`<div class="row"><span>${n}</span><span class="trk"><span class="bar${n=="Среднее по IT Park"?" k":""}" style="width:${v/60000*100}%"></span></span><span class="v">$${v.toLocaleString("ru-RU")}</span></div>`).join("");
+const hh=[["По опыту"],["6+ лет",57],["3–6 лет",0],["1–3 года",-15],["Без опыта",-64],["По ролям"],["Инф. безопасность",31],["Продакт-менеджеры",21],["BI / аналитики данных",4],["Проджект-менеджеры",-17],["Дизайнеры / художники",-19],["Техподдержка",-25],["Разработчики",-40],["QA-тестировщики",-41],["По секторам найма"],["Телеком",52],["Финансы",9],["Чисто IT-компании",-34]];
+const P=v=>(v+70)/140*100,z=P(0);
+$("hh").innerHTML=hh.map(r=>{if(r.length==1)return `<p class="grp">${r[0]}</p>`;const[n,v]=r;const l=Math.min(P(v),z),w=Math.max(Math.abs(P(v)-z),.8);
+ return `<div class="row"><span>${n}</span><span class="trk" style="background:none"><i class="zero" style="left:${z}%"></i><span class="bar${v<0?" k":""}" style="left:${l}%;width:${w}%"></span></span><span class="v">${v>0?"+":v<0?"−":""}${Math.abs(v)}%</span></div>`}).join("");
+const reg=[["2023",5.4,"$18,0 млн"],["2024",13.6,"$62,0 млн"],["2025","19.0","$138,3 млн"],["Янв–сен 2026",22.8,"$142,0 млн"]];
+$("reg").innerHTML=reg.map(([n,v,m])=>`<div class="row"><span>${n}<br><small class="mut">${m}</small></span><span class="trk"><span class="bar" style="width:${v/30*100}%"></span></span><span class="v">${String(v).replace(".",",")}%</span></div>`).join("");
+
+}
+</script>
+</body>
+</html>
